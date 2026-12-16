@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Kitab Wirid Serat Saptawikrama - LESBUMI PBNU</title>
+
+  <!-- ===== PWA: manifest, ikon & theme-color (disuntik otomatis) ===== -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0B532D" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0D1712" media="(prefers-color-scheme: dark)" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Saptawikrama" />
+  <link rel="icon" type="image/png" sizes="96x96" href="icons/favicon-96.png" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Naskh Arabic, Amiri, & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            nu: {
+              green: '#0B532D',
+              dark: '#07381E',
+              light: '#EBF4EF',
+              gold: '#B8860B',
+              goldlight: '#E6C667',
+              cream: '#FCF9F0',
+              parchment: '#F5EFE0',
+              night: '#0D1712',
+              nightcard: '#13221B'
+            }
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            arabic: ['"Noto Naskh Arabic"', '"Amiri"', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Pengaturan Dasar Tampilan Aplikasi Android Klasik */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #E8E2D2;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .dark body {
+      background-color: #060C09;
+    }
+
+    /* Frame Utama Simulasi Layar Ponsel Android di Desktop & Penuh di Mobile */
+    .app-shell {
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      position: relative;
+      background-color: #FCF9F0;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.25);
+      border-left: 1px solid rgba(184, 134, 11, 0.35);
+      border-right: 1px solid rgba(184, 134, 11, 0.35);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dark .app-shell {
+      background-color: #0D1712;
+      border-color: rgba(184, 134, 11, 0.25);
+    }
+
+    /* Pola Islami Halus di Latar Belakang */
+    .islamic-pattern {
+      background-image: radial-gradient(rgba(184, 134, 11, 0.12) 1px, transparent 1px),
+                        radial-gradient(rgba(11, 83, 45, 0.08) 1px, #FCF9F0 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    .dark .islamic-pattern {
+      background-image: radial-gradient(rgba(230, 198, 103, 0.08) 1px, transparent 1px),
+                        radial-gradient(rgba(11, 83, 45, 0.15) 1px, #0D1712 1px);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    /* Tipografi Arab Noto Naskh Arabic dengan Harakat Jelas */
+    .arabic-text {
+      font-family: 'Noto Naskh Arabic', serif;
+      direction: rtl;
+      text-align: justify;
+      line-height: 1.7;
+      font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+      word-spacing: 2px;
+    }
+
+    .arabic-center {
+      font-family: 'Noto Naskh Arabic', serif;
+      direction: rtl;
+      text-align: center;
+      line-height: 1.7;
+    }
+
+    /* Bingkai Klasik Kartu Wirid */
+    .kitab-card {
+      position: relative;
+      border: 1.5px solid rgba(184, 134, 11, 0.55);
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(255, 253, 247, 0.96) 0%, rgba(248, 242, 226, 0.96) 100%);
+      box-shadow: 0 4px 16px rgba(11, 83, 45, 0.06), inset 0 0 0 3px rgba(184, 134, 11, 0.12);
+    }
+
+    .dark .kitab-card {
+      background: linear-gradient(180deg, rgba(20, 36, 28, 0.95) 0%, rgba(15, 27, 21, 0.95) 100%);
+      border-color: rgba(230, 198, 103, 0.35);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), inset 0 0 0 3px rgba(230, 198, 103, 0.06);
+    }
+
+    /* Sembunyikan Scrollbar Horizontal pada Chip Navigasi */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Animasi Ketuk Tasbih */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.7; }
+      100% { transform: scale(1.25); opacity: 0; }
+    }
+    .tap-ripple {
+      animation: pulseRing 0.4s ease-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-nu-gold selection:text-white">
+
+  <!-- MAIN ANDROID APP CONTAINER -->
+  <div id="app" class="app-shell islamic-pattern">
+
+    <!-- =================================================================== -->
+    <!-- HALAMAN SAMPUL (SPLASH / COVER SCREEN)                              -->
+    <!-- =================================================================== -->
+    <div id="cover-screen" class="fixed inset-0 z-50 flex flex-col justify-between max-w-[480px] mx-auto bg-nu-dark text-white p-4 sm:p-5 transition-all duration-500 overflow-y-auto">
+      <!-- Gambar Latar Sampul dari Google Drive dengan Fallback Aman -->
+      <img
+        id="cover-bg-img"
+        src="https://drive.google.com/thumbnail?id=1LH-smH2Jk6dD3_uR0-PsugBX8OKLCQYp&sz=w1000"
+        alt="Sampul Kitab Wirid Serat Saptawikrama"
+        class="absolute inset-0 w-full h-full object-cover object-center z-0"
+      />
+      <!-- Lapisan Gradasi Gelap Atas & Bawah -->
+      <div class="absolute inset-0 bg-gradient-to-b from-nu-dark/85 via-nu-dark/30 to-nu-dark/90 z-0 pointer-events-none"></div>
+
+      <!-- Bingkai Dekoratif Halaman Sampul -->
+      <div class="border-2 border-nu-goldlight/75 rounded-3xl p-1.5 flex-1 flex flex-col justify-between relative z-10 shadow-2xl">
+        <div class="border border-nu-goldlight/40 rounded-2xl p-4 sm:p-5 flex-1 flex flex-col items-center justify-between text-center relative overflow-hidden">
+
+          <!-- Ornamen Sudut SVG -->
+          <svg class="w-11 h-11 text-nu-goldlight/85 absolute top-2 left-2 drop-shadow" viewBox="0 0 64 64" fill="none">
+            <path d="M4 32V8C4 5.79086 5.79086 4 8 4H32" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="14" cy="14" r="3" fill="currentColor"/>
+            <path d="M4 20H14C17.3137 20 20 17.3137 20 14V4" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+          <svg class="w-11 h-11 text-nu-goldlight/85 absolute top-2 right-2 rotate-90 drop-shadow" viewBox="0 0 64 64" fill="none">
+            <path d="M4 32V8C4 5.79086 5.79086 4 8 4H32" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="14" cy="14" r="3" fill="currentColor"/>
+            <path d="M4 20H14C17.3137 20 20 17.3137 20 14V4" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+          <svg class="w-11 h-11 text-nu-goldlight/85 absolute bottom-2 left-2 -rotate-90 drop-shadow" viewBox="0 0 64 64" fill="none">
+            <path d="M4 32V8C4 5.79086 5.79086 4 8 4H32" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="14" cy="14" r="3" fill="currentColor"/>
+            <path d="M4 20H14C17.3137 20 20 17.3137 20 14V4" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+          <svg class="w-11 h-11 text-nu-goldlight/85 absolute bottom-2 right-2 rotate-180 drop-shadow" viewBox="0 0 64 64" fill="none">
+            <path d="M4 32V8C4 5.79086 5.79086 4 8 4H32" stroke="currentColor" stroke-width="2.5"/>
+            <circle cx="14" cy="14" r="3" fill="currentColor"/>
+            <path d="M4 20H14C17.3137 20 20 17.3137 20 14V4" stroke="currentColor" stroke-width="1.2"/>
+          </svg>
+
+          <!-- Header Lembaga dengan Latar Kaca Halus -->
+          <div class="mt-2 px-4 py-3 rounded-2xl bg-nu-dark/65 backdrop-blur-md border border-nu-goldlight/35 space-y-1 z-10 shadow-lg w-full">
+            <p class="font-arabic text-base sm:text-lg text-nu-goldlight leading-relaxed drop-shadow">
+              مُؤَسَّسَةُ الْفُنُونِ وَالثَّقَافَةِ لِمُسْلِمِي إِنْدُونِيسِيَا<br/>
+              لَدَى الْإِدَارَةِ الْعَامَّةِ لِجَمْعِيَّةِ نَهْضَةِ الْعُلَمَاءِ
+            </p>
+            <div class="h-px w-28 mx-auto bg-gradient-to-r from-transparent via-nu-goldlight to-transparent my-1.5"></div>
+            <p class="text-[10px] sm:text-[11px] tracking-widest uppercase font-semibold text-emerald-50 drop-shadow">
+              Lembaga Seni Budaya Muslimin Indonesia
+            </p>
+            <p class="text-[10px] sm:text-[11px] tracking-wider uppercase font-bold text-nu-goldlight drop-shadow">
+              Pengurus Besar Nahdlatul Ulama
+            </p>
+          </div>
+
+          <!-- Medali Judul Utama -->
+          <div class="my-auto py-4 w-full z-10 flex flex-col items-center">
+            <div class="w-full bg-nu-dark/75 backdrop-blur-md border-2 border-nu-goldlight/85 rounded-2xl px-5 py-5 shadow-[0_10px_30px_rgba(0,0,0,0.65)] relative">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-nu-green/80 border border-nu-goldlight/50 mb-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-nu-goldlight"></span>
+                <span class="font-arabic text-xs sm:text-sm font-bold text-nu-goldlight">نَهْضَةُ الْعُلَمَاءِ</span>
+                <span class="w-1.5 h-1.5 rounded-full bg-nu-goldlight"></span>
+              </div>
+
+              <h1 class="font-arabic text-3xl sm:text-4xl font-bold text-white mb-1.5 drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]">
+                سَرَاتْ وِرِيدْ سَبْتَاوِيكْرَامَا
+              </h1>
+              <div class="flex items-center justify-center gap-2 my-2">
+                <span class="h-px w-12 bg-nu-goldlight/75"></span>
+                <span class="w-2 h-2 rotate-45 bg-nu-goldlight"></span>
+                <span class="h-px w-12 bg-nu-goldlight/75"></span>
+              </div>
+              <p class="text-[11px] uppercase tracking-[0.28em] text-nu-goldlight font-bold drop-shadow">Serat Wirid</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-wider text-white mt-0.5 drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]">SAPTAWIKRAMA</h2>
+            </div>
+          </div>
+
+          <!-- Foto Romo Kyai Ng. H. Agus Sunyoto & Tombol Mulai Membaca -->
+          <div class="w-full space-y-3 mb-1 z-10 flex flex-col items-center">
+            <div class="w-full max-w-[260px] flex flex-col items-center bg-gradient-to-b from-nu-green/90 via-nu-dark/95 to-black/90 backdrop-blur-md border-2 border-nu-goldlight/80 rounded-2xl px-4 py-3.5 shadow-[0_10px_28px_rgba(0,0,0,0.75)] relative overflow-hidden">
+              <div class="absolute inset-1 border border-nu-goldlight/35 rounded-xl pointer-events-none"></div>
+              <div class="absolute -top-6 w-36 h-36 rounded-full bg-nu-goldlight/20 blur-xl pointer-events-none"></div>
+
+              <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1.5 bg-gradient-to-b from-nu-goldlight via-amber-400 to-nu-gold shadow-[0_6px_18px_rgba(0,0,0,0.6)] overflow-hidden relative z-10">
+                <img
+                  id="romo-agus-img"
+                  src="https://drive.google.com/thumbnail?id=1w6f6GhwD4cNA3Mnr6T6mt6DWt9oOVEMs&sz=w600"
+                  alt="Romo Kyai Ng. H. Agus Sunyoto"
+                  class="w-full h-full object-cover object-top rounded-full bg-nu-dark"
+                />
+              </div>
+              <p class="text-xs sm:text-sm font-bold text-nu-goldlight mt-2.5 tracking-wide drop-shadow relative z-10">
+                Romo Kyai Ng. H. Agus Sunyoto
+              </p>
+            </div>
+
+            <button onclick="openKitab()" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-nu-gold via-amber-400 to-nu-gold text-nu-dark font-extrabold text-base shadow-[0_6px_20px_rgba(0,0,0,0.5)] hover:brightness-105 active:scale-[0.98] transition-all flex items-center justify-center gap-2.5 border border-yellow-200">
+              <span>Buka Kitab Wirid</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+              </svg>
+            </button>
+
+            <button id="pwa-install-btn" onclick="pwaInstall()" class="hidden w-full py-3 px-6 rounded-xl bg-nu-dark/70 backdrop-blur-md text-nu-goldlight font-bold text-sm shadow-[0_4px_16px_rgba(0,0,0,0.45)] hover:bg-nu-dark active:scale-[0.98] transition-all flex items-center justify-center gap-2.5 border-2 border-nu-goldlight/60">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0 0l-4-4m4 4l4-4"/>
+              </svg>
+              <span>Instal Aplikasi di HP (PWA)</span>
+            </button>
+
+            <div class="flex flex-col items-center gap-1">
+              <div class="inline-block px-3 py-0.5 rounded-full bg-nu-dark/70 backdrop-blur-xs border border-nu-goldlight/25">
+                <p class="text-[10px] text-emerald-100 font-semibold tracking-widest">LESBUMI PBNU &bull; NUSANTARA</p>
+              </div>
+              <p class="text-[10px] text-nu-goldlight/90 font-medium tracking-wide drop-shadow">
+                Aplikasi ini dibuat oleh: 'elniha80 mafaz@ 16 Desember 2026'
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- ANDROID TOP APP BAR (STICKY HEADER)                                 -->
+    <!-- =================================================================== -->
+    <header class="sticky top-0 z-30 bg-nu-green text-white shadow-md border-b-2 border-nu-gold">
+      <div class="px-3.5 py-3 flex items-center justify-between gap-2">
+        <!-- Tombol Kembali ke Sampul & Daftar Isi di Kiri Atas -->
+        <div class="flex items-center gap-1.5 min-w-0">
+          <button onclick="showCover(false)" title="Kembali ke Halaman Sampul" aria-label="Kembali ke Sampul" class="p-2 rounded-xl bg-nu-dark/60 hover:bg-nu-dark active:scale-95 transition border border-nu-goldlight/40 shrink-0">
+            <svg class="w-5 h-5 text-nu-goldlight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+            </svg>
+          </button>
+          <button onclick="toggleDrawer()" title="Daftar Isi Bab" aria-label="Daftar Isi" class="p-2 rounded-xl bg-nu-dark/50 hover:bg-nu-dark active:scale-95 transition border border-nu-goldlight/30 shrink-0">
+            <svg class="w-5 h-5 text-nu-goldlight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h10"/>
+            </svg>
+          </button>
+          <div class="ml-0.5 truncate">
+            <h1 class="text-sm font-bold tracking-wide text-white leading-tight truncate">Serat Saptawikrama</h1>
+            <p class="text-[10px] text-nu-goldlight font-medium tracking-wider">LESBUMI PBNU</p>
+          </div>
+        </div>
+
+        <!-- Kontrol Cepat: Ukuran Font & Mode Gelap -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="changeFontSize(-2)" title="Perkecil Ukuran Teks" aria-label="Perkecil Ukuran Teks" class="px-2 h-8 rounded-lg bg-nu-dark/50 hover:bg-nu-dark active:scale-95 flex items-center justify-center border border-nu-goldlight/30 text-nu-goldlight text-xs font-extrabold tracking-tight">
+            A-
+          </button>
+          <button onclick="changeFontSize(2)" title="Perbesar Ukuran Teks" aria-label="Perbesar Ukuran Teks" class="px-2 h-8 rounded-lg bg-nu-dark/50 hover:bg-nu-dark active:scale-95 flex items-center justify-center border border-nu-goldlight/30 text-nu-goldlight text-xs font-extrabold tracking-tight">
+            A+
+          </button>
+          <button onclick="toggleDarkMode()" title="Mode Malam" class="w-8 h-8 rounded-lg bg-nu-dark/50 hover:bg-nu-dark active:scale-95 flex items-center justify-center border border-nu-goldlight/30 text-nu-goldlight">
+            <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+            <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bar Navigasi Bab Horizontal -->
+      <div id="chapter-chips" class="flex overflow-x-auto no-scrollbar gap-2 px-3 pb-2.5 pt-0.5 bg-nu-dark/40"></div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- KONTEN UTAMA BACAAN WIRID                                           -->
+    <!-- =================================================================== -->
+    <main id="wirid-content" class="flex-1 px-4 pt-4 pb-28 space-y-6"></main>
+
+    <!-- =================================================================== -->
+    <!-- ANDROID BOTTOM NAVIGATION & TASBIH DIGITAL FLOATING BAR             -->
+    <!-- =================================================================== -->
+    <nav class="fixed bottom-0 left-0 right-0 max-w-[480px] mx-auto z-30 bg-nu-green/95 backdrop-blur-md text-white border-t-2 border-nu-gold px-3 py-2 shadow-[0_-4px_20px_rgba(0,0,0,0.2)]">
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="prevChapter()" id="btn-prev" class="flex-1 py-2 px-2 rounded-xl bg-nu-dark/60 hover:bg-nu-dark active:scale-95 disabled:opacity-40 transition flex flex-col items-center justify-center border border-nu-goldlight/20">
+          <svg class="w-4 h-4 text-nu-goldlight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/>
+          </svg>
+          <span class="text-[10px] mt-0.5 font-medium">Sebelumnya</span>
+        </button>
+
+        <button onclick="openTasbihModal()" class="flex-[1.6] py-2 px-3 rounded-xl bg-gradient-to-r from-nu-gold to-amber-500 text-nu-dark font-bold shadow-md active:scale-95 transition flex items-center justify-center gap-2 border border-yellow-200">
+          <div class="w-7 h-7 rounded-full bg-nu-dark text-nu-goldlight flex items-center justify-center text-xs font-extrabold" id="mini-tasbih-count">0</div>
+          <div class="text-left leading-tight">
+            <div class="text-xs font-extrabold">Tasbih Digital</div>
+            <div class="text-[9px] font-semibold opacity-85" id="mini-tasbih-target">Ketuk Hitung</div>
+          </div>
+        </button>
+
+        <button onclick="nextChapter()" id="btn-next" class="flex-1 py-2 px-2 rounded-xl bg-nu-dark/60 hover:bg-nu-dark active:scale-95 disabled:opacity-40 transition flex flex-col items-center justify-center border border-nu-goldlight/20">
+          <svg class="w-4 h-4 text-nu-goldlight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5l7 7-7 7"/>
+          </svg>
+          <span class="text-[10px] mt-0.5 font-medium">Berikutnya</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- NAVIGATION DRAWER (DAFTAR ISI & PENGATURAN)                         -->
+    <!-- =================================================================== -->
+    <div id="drawer-backdrop" onclick="toggleDrawer()" class="fixed inset-0 bg-black/60 z-40 hidden backdrop-blur-xs transition-opacity"></div>
+    <aside id="nav-drawer" class="fixed top-0 bottom-0 left-0 w-80 max-w-[85vw] bg-nu-cream dark:bg-nu-nightcard z-50 transform -translate-x-full transition-transform duration-300 flex flex-col border-r-2 border-nu-gold shadow-2xl">
+      <div class="bg-gradient-to-br from-nu-dark to-nu-green p-5 text-white border-b-2 border-nu-gold">
+        <div class="flex items-center justify-between mb-3">
+          <span class="px-2.5 py-0.5 rounded-full bg-nu-gold/20 border border-nu-goldlight/40 text-nu-goldlight text-[10px] font-bold tracking-wider">LESBUMI PBNU</span>
+          <button onclick="toggleDrawer()" class="p-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+        <h2 class="font-arabic text-2xl font-bold text-white">سَرَاتْ وِرِيدْ سَبْتَاوِيكْرَامَا</h2>
+        <p class="text-xs text-emerald-100 mt-1">Kitab Wirid Serat Saptawikrama</p>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-3 space-y-1.5" id="drawer-chapter-list"></div>
+
+      <div class="p-3 border-t border-nu-gold/30 bg-nu-parchment/60 dark:bg-nu-dark/40 space-y-2">
+        <button id="pwa-install-btn-drawer" onclick="pwaInstall()" class="hidden w-full py-2.5 px-4 rounded-xl bg-nu-gold text-nu-dark text-xs font-extrabold items-center justify-center gap-2 hover:brightness-105 transition border border-nu-goldlight">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M12 4v12m0 0l-4-4m4 4l4-4"/>
+          </svg>
+          <span>Instal Aplikasi di HP (PWA)</span>
+        </button>
+        <button onclick="showCover(true)" class="w-full py-2.5 px-4 rounded-xl bg-nu-green text-white text-xs font-semibold flex items-center justify-center gap-2 hover:bg-nu-dark transition">
+          <svg class="w-4 h-4 text-nu-goldlight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+          </svg>
+          <span>Kembali ke Halaman Sampul</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- =================================================================== -->
+    <!-- MODAL TASBIH DIGITAL INTERAKTIF                                     -->
+    <!-- =================================================================== -->
+    <div id="tasbih-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/70 backdrop-blur-xs p-0 sm:p-4">
+      <div class="w-full max-w-[460px] bg-nu-cream dark:bg-nu-nightcard rounded-t-3xl sm:rounded-3xl border-2 border-nu-gold p-5 shadow-2xl text-center relative">
+        <div class="flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-nu-green dark:text-nu-goldlight">Tasbih Digital Wirid</span>
+          <button onclick="closeTasbihModal()" class="p-1.5 rounded-full bg-stone-200 dark:bg-stone-800 text-stone-700 dark:text-stone-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="flex justify-center gap-2 mb-4">
+          <button onclick="setTasbihTarget(3)" class="target-btn px-3 py-1 rounded-full text-xs font-bold border border-nu-gold/50 bg-nu-parchment dark:bg-nu-dark text-nu-green dark:text-nu-goldlight">3x</button>
+          <button onclick="setTasbihTarget(7)" class="target-btn px-3 py-1 rounded-full text-xs font-bold border border-nu-gold/50 bg-nu-parchment dark:bg-nu-dark text-nu-green dark:text-nu-goldlight">7x</button>
+          <button onclick="setTasbihTarget(33)" class="target-btn px-3 py-1 rounded-full text-xs font-bold border border-nu-gold/50 bg-nu-parchment dark:bg-nu-dark text-nu-green dark:text-nu-goldlight">33x</button>
+          <button onclick="setTasbihTarget(165)" class="target-btn px-3 py-1 rounded-full text-xs font-bold border border-nu-gold/50 bg-nu-parchment dark:bg-nu-dark text-nu-green dark:text-nu-goldlight">165x (Tahlil)</button>
+        </div>
+
+        <p id="tasbih-label" class="text-xs text-stone-600 dark:text-stone-300 mb-4 font-medium">Ketuk lingkaran di bawah untuk menghitung dzikir</p>
+
+        <div class="relative w-44 h-44 mx-auto my-2 flex items-center justify-center">
+          <div id="tasbih-ripple" class="absolute inset-0 rounded-full border-4 border-nu-gold opacity-0 pointer-events-none"></div>
+          <button onclick="incrementTasbih()" class="w-40 h-40 rounded-full bg-gradient-to-b from-nu-green to-nu-dark border-4 border-nu-gold shadow-xl active:scale-95 transition-transform flex flex-col items-center justify-center text-white select-none">
+            <span id="tasbih-counter-display" class="text-5xl font-extrabold text-nu-goldlight tracking-tight">0</span>
+            <span id="tasbih-target-display" class="text-xs text-emerald-100 mt-1">Target: Bebas</span>
+          </button>
+        </div>
+
+        <div class="mt-5 flex justify-center gap-3">
+          <button onclick="resetTasbih()" class="px-5 py-2 rounded-xl border border-red-400/60 text-red-700 dark:text-red-300 text-xs font-bold hover:bg-red-50 dark:hover:bg-red-950/40 transition">
+            Ulangi (0)
+          </button>
+          <button onclick="closeTasbihModal()" class="px-6 py-2 rounded-xl bg-nu-green text-white text-xs font-bold hover:bg-nu-dark transition">
+            Selesai
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- SUB-MENU MODAL PEMBACA SURAT AL-KAHFI LENGKAP (AYAT 1 - 110)        -->
+    <!-- =================================================================== -->
+    <div id="alkahfi-modal" class="fixed inset-0 z-50 hidden flex-col max-w-[480px] mx-auto bg-nu-cream dark:bg-nu-night islamic-pattern transition-all duration-300">
+      <div class="bg-gradient-to-r from-nu-dark via-nu-green to-nu-dark text-white px-4 py-3 border-b-2 border-nu-gold shadow-md flex items-center justify-between gap-2 shrink-0">
+        <button onclick="closeAlKahfiModal()" class="px-3 py-1.5 rounded-xl bg-nu-dark/70 hover:bg-nu-dark active:scale-95 transition border border-nu-goldlight/40 flex items-center gap-1.5 text-xs font-bold text-nu-goldlight">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M15 19l-7-7 7-7"/>
+          </svg>
+          <span>Kembali</span>
+        </button>
+        <div class="text-center min-w-0 flex-1">
+          <h3 class="font-arabic text-xl font-bold text-white leading-tight">سُورَةُ الْكَهْفِ</h3>
+          <p class="text-[10px] text-nu-goldlight font-semibold tracking-wider">Makkiyah &bull; 110 Ayat</p>
+        </div>
+        <div class="flex items-center gap-1">
+          <button onclick="changeFontSize(-2)" title="Perkecil Teks" class="px-2 h-8 rounded-lg bg-nu-dark/60 hover:bg-nu-dark border border-nu-goldlight/30 text-nu-goldlight text-xs font-extrabold">A-</button>
+          <button onclick="changeFontSize(2)" title="Perbesar Teks" class="px-2 h-8 rounded-lg bg-nu-dark/60 hover:bg-nu-dark border border-nu-goldlight/30 text-nu-goldlight text-xs font-extrabold">A+</button>
+        </div>
+      </div>
+
+      <div id="alkahfi-body" class="flex-1 overflow-y-auto px-4 py-5 space-y-4">
+        <div class="kitab-card p-4 sm:p-5 space-y-4">
+          <div class="text-center border-b border-nu-gold/30 pb-3">
+            <p class="font-arabic text-2xl sm:text-3xl font-bold text-nu-green dark:text-nu-goldlight">
+              بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ
+            </p>
+          </div>
+          <div id="alkahfi-verses-container" class="dynamic-arabic arabic-text text-stone-900 dark:text-stone-100" style="font-size: 26px;">
+            <div class="text-center py-8 text-sm font-sans text-nu-green dark:text-nu-goldlight" dir="ltr">
+              Memuat ayat-ayat Surat Al-Kahfi (1 - 110)...
+            </div>
+          </div>
+        </div>
+
+        <div class="pb-6">
+          <button onclick="closeAlKahfiModal()" class="w-full py-3 px-4 rounded-xl bg-nu-green hover:bg-nu-dark text-white font-bold text-xs border border-nu-gold shadow-md transition">
+            Selesai Membaca &amp; Kembali ke Wirid
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- DATA & LOGIKA APLIKASI KITAB WIRID SERAT SAPTAWIKRAMA               -->
+  <!-- =================================================================== -->
+  <script>
+    const wiridChapters = [
+      {
+        id: 1,
+        shortTitle: "1. Tawasul",
+        arTitle: "١. الْفَاتِحَةُ وَالتَّوَسُّلُ",
+        idTitle: "Pembukaan dan Tawasul",
+        blocks: [
+          {
+            type: "header",
+            lines: [
+              "أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّحِيمِ",
+              "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ",
+              "بِالنِّيَّةِ لِرِضَاءِ اللّٰهِ تَعَالَى... الْفَاتِحَةُ"
+            ]
+          },
+          {
+            type: "item",
+            tag: "Tawasul Rasulullah SAW",
+            arabic: "إِلَى حَضْرَةِ سَيِّدِنَا وَحَبِيبِنَا وَشَفِيعِنَا وَكَرِيمِنَا وَمَوْلَانَا مُحَمَّدٍ صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ وَعَلَى آلِهِۦ وَأَزْوَاجِهِۦ وَذُرِّيَّاتِهِۦ وَأَهْلِ بَيْتِهِ الْكِرَامِ، شَيْءٌ لِلّٰهِ بِكَرَامَةِ... الْفَاتِحَةُ"
+          },
+          {
+            type: "item",
+            tag: "Tawasul Para Nabi & Rasul Ulul Azmi",
+            arabic: "ثُمَّ إِلَى حَضَرَاتِ إِخْوَانِهِۦ مِنَ الْأَنْبِيَاءِ وَالْمُرْسَلِينَ وَأُولِي الْعَزْمِ مِنَ الرُّسُلِ خُصُوصًا إِلَى حَضْرَةِ خَلِيلِ اللّٰهِ إِبْرٰهِيمَ عَلَيْهِ السَّلَامُ، وَإِلَى حَضْرَةِ نَبِيِّ اللّٰهِ سُلَيْمٰنَ عَلَيْهِ السَّلَامُ، وَإِلَى حَضْرَةِ كَلِيمِ اللّٰهِ مُوسَى عَلَيْهِ السَّلَامُ، وَإِلَى حَضْرَةِ نَبِيِّ اللّٰهِ ذِي الْكِفْلِ عَلَيْهِ السَّلَامُ، وَإِلَى حَضْرَةِ نَبِيِّ اللّٰهِ دَانْيَالَ عَلَيْهِ السَّلَامُ، وَإِلَى حَضْرَةِ نَبِيِّ اللّٰهِ مَلِكِ ذِي الْقَرْنَيْنِ عَلَيْهِ السَّلَامُ، شَيْءٌ لِلّٰهِ بِكَرَامَةِ... الْفَاتِحَةُ"
+          },
+          {
+            type: "item",
+            tag: "Tawasul Khulafaur Rasyidin, Ahlul Bait, Ulama & Nabi Khidir AS",
+            arabic: "ثُمَّ إِلَى أَرْوَاحِ آلِ كُلٍّ وَكُلِّ صَحْبٍ أَجْمَعِينَ وَجَمِيعِ الْمَلَائِكَةِ الْمُقَرَّبِينَ وَجَمِيعِ كُلِّ صَحَابَةٍ أَجْمَعِينَ خُصُوصًا إِلَى حَضْرَةِ جَمِيعِ الْخُلَفَاءِ الرَّاشِدِينَ أَبِي بَكْرٍ وَعُمَرَ وَعُثْمٰنَ وَعَلِيٍّ رَضِيَ اللّٰهُ عَنْهُمْ، وَسَيِّدَتِنَا فَاطِمَةَ الزَّهْرَاءِ الْبَتُولِ بِنْتِ سَيِّدِنَا الرَّسُولِ، وَسَيِّدِنَا الْحَسَنِ وَالْحُسَيْنِ، وَجَمِيعِ أَصْحَابِ النَّبِيِّ صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ وَبَقِيَّةِ الصَّحَابَةِ أَجْمَعِينَ، وَالتَّابِعِينَ وَتَابِعِ التَّابِعِينَ لَهُمْ بِإِحْسَانٍ إِلَى يَوْمِ الدِّينِ، وَجَمِيعِ الْعُلَمَاءِ الْعَامِلِينَ وَالشُّهَدَاءِ وَالصَّالِحِينَ وَالْقُرَّاءِ وَالْمُفَسِّرِينَ وَالْفُقَهَاءِ وَالْمُحَدِّثِينَ وَالْمُعَلِّمِينَ وَالْمُصَنِّفِينَ وَجَمِيعِ الْأَئِمَّةِ الْمُجْتَهِدِينَ، ثُمَّ إِلَى أَرْوَاحِ جَمِيعِ أَوْلِيَاءِ اللّٰهِ تَعَالَى مِنْ مَشَارِقِ الْأَرْضِ إِلَى مَغَارِبِهَا بَرِّهَا وَبَحْرِهَا جِبَالِهَا وَأَوْدِيَتِهَا أَيْنَمَا كَانُوا وَالْكَائِنِ مَنْ زَائِرٍ لَهُمْ وَمَنْ لَا زَائِرَ لَهُمْ، خُصُوصًا إِلَى حَضْرَةِ سَيِّدِنَا الْخَضِرِ بَلْيَا بْنِ مَلْكَانَ وَإِلْيَاسَ رَضِيَ اللّٰهُ تَعَالَى عَنْهُمْ أَجْمَعِينَ... الْفَاتِحَةُ"
+          },
+          {
+            type: "doa",
+            label: "Doa Keberkahan Tawasul",
+            arabic: "اللّٰهُمَّ انْفَعْنَا مِنْ بَرَكَاتِهِمْ وَأَنْ تَرْزُقَنَا مَحَبَّتَهُمْ وَأَدْخِلْنَا فِي سِلْسِلَتِهِمْ يَوْمَ لَا يَنْفَعُ مَالٌ وَلَا بَنُونَ إِلَّا مَنْ أَتَى اللّٰهَ بِقَلْبٍ سَلِيمٍ."
+          },
+          {
+            type: "item",
+            tag: "Tawasul Para Auliya & Masyayikh Thariqah",
+            arabic: "ثُمَّ إِلَى حَضْرَةِ الشَّيْخِ عَبْدِ الْقَادِرِ الْجِيلَانِيِّ، وَالشَّيْخِ مَعْرُوفٍ الْكَرْخِيِّ، وَالشَّيْخِ أَبِي يَزِيدَ الْبَسْطَامِيِّ، وَالشَّيْخِ أَبِي الْقَاسِمِ جُنَيْدٍ الْبَغْدَادِيِّ، وَالشَّيْخِ مُحَمَّدِ بْنِ مُحَمَّدٍ أَبِي حَامِدٍ الْغَزَالِيِّ، وَالشَّيْخِ الْأَكْبَرِ مُحْيِي الدِّينِ بْنِ عَرَبِيٍّ، وَالشَّيْخِ مَوْلَانَا جَلَالِ الدِّينِ الرُّومِيِّ، وَالشَّيْخِ أَبِي الْحَسَنِ أَحْمَدَ الشَّاذِلِيِّ، وَالشَّيْخِ أَبِي مُوسَى الْمُرْسِيِّ، وَالشَّيْخِ ابْنِ عَطَاءِ اللّٰهِ السَّكَنْدَرِيِّ، وَإِلَى حَضْرَةِ الشَّيْخِ شِهَابِ الدِّينِ السُّهْرَوَرْدِيِّ الْمَقْتُولِ، وَإِلَى حَضْرَةِ الشَّيْخِ أَحْمَدَ الرِّفَاعِيِّ الْبَغْدَادِيِّ، وَالشَّيْخِ شَطَّارِي بْنِ عُمَرَ بْنِ عَبْدِ اللّٰهِ، وَأَعَادَ عَلَيْنَا مِنْ بَرَكَاتِهِمْ وَكَرَامَاتِهِمْ وَقَضَاءِ حَوَائِجِنَا مِنْ حَوَائِجِ الدُّنْيَا وَالْآخِرَةِ بِبَرَكَاتِهِمْ وَكَرَامَاتِهِمْ شَيْءٌ لِلّٰهِ بِكَرَامَةِ... الْفَاتِحَةُ"
+          },
+          {
+            type: "item",
+            tag: "Tawasul Wali Songo & Auliya Nusantara",
+            arabic: "ثُمَّ إِلَى حَضْرَةِ جَمِيعِ أَوْلِيَاءِ اللّٰهِ فِي بِلَادِ إِنْدُونِيسِيَا وَالْعَرَبِ وَالْعَجَمِ مِنْ هٰذَا الزَّمَانِ إِلَى رَسُولِ اللّٰهِ صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ، خُصُوصًا إِلَى حَضْرَةِ أَوْلِيَاءِ اللّٰهِ فِي «نُوسَانْتَارَا» الَّذِينَ سُمُّوا «وَالِي سَاغَا»، خُصُوصًا إِلَى حَضْرَةِ الشَّيْخِ شَمْسِ الدِّينِ الْبَاقِرِ (شَيْخ سُوبَاقِير)، وَإِلَى حَضْرَةِ الشَّيْخِ إِبْرٰهِيمَ السَّمَرْقَنْدِيِّ (أَيَاه سُونَان أَمْفِيل)، وَإِلَى حَضْرَةِ رَادِين عَلِي رَحْمَة (سُونَان أَمْفِيل)، وَإِلَى حَضْرَةِ رَادِين فَاكُو (سُونَان غِيرِي)، وَإِلَى حَضْرَةِ رَادِين مَخْدُوم إِبْرٰهِيم (سُونَان بُونَاغ)، وَإِلَى حَضْرَةِ مَسِيحٍ مُونَات (سُونَان دَرَجَة)، وَإِلَى حَضْرَةِ الشَّيْخِ دَاتُوك عَبْدِ الْجَلِيلِ (شَيْخ سِيتِي جِنَار)، وَالشَّيْخِ شَرِيفٍ هِدَايَةِ اللّٰهِ (سُونَان كُونُونْغ جَاتِي)، وَالشَّيْخِ رَادِين شَهِيد (سُونَان كَالِي جَاكَا)، وَأَعَادَ عَلَيْنَا مِنْ بَرَكَاتِهِمْ وَكَرَامَاتِهِمْ وَقَضَاءِ حَوَائِجِنَا مِنْ حَوَائِجِ الدُّنْيَا وَالْآخِرَةِ بِبَرَكَاتِهِمْ وَكَرَامَاتِهِمْ شَيْءٌ لِلّٰهِ بِكَرَامَةِ... الْفَاتِحَةُ"
+          },
+          {
+            type: "item",
+            tag: "Tawasul Ahli Kubur & Masyayikh Nahdlatul Ulama",
+            arabic: "ثُمَّ إِلَى أَرْوَاحِ جَمِيعِ أَهْلِ الْقُبُورِ مِنَ الْمُسْلِمِينَ وَالْمُسْلِمَاتِ وَالْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ مِنْ مَشَارِقِ الْأَرْضِ إِلَى مَغَارِبِهَا بَرِّهَا وَبَحْرِهَا، خُصُوصًا إِلَى آبَائِنَا وَأُمَّهَاتِنَا وَأَجْدَادِنَا وَجَدَّاتِنَا وَعَمِّنَا وَعَمَّتِنَا وَخَالِنَا وَخَالَتِنَا وَمَشَايِخِنَا وَمَشَايِخِ مَشَايِخِنَا وَأَسَاتِذِنَا وَمُعَلِّمِينَا وَمُعَلِّمِي مُعَلِّمِينَا فِي الدِّينِ، وَنَخُصُّ خَاصَّةً إِلَى جَمِيعِ أَرْوَاحِ مَشَايِخِنَا جَمْعِيَّةِ نَهْضَةِ الْعُلَمَاءِ بِإِنْدُونِيسِيَا وَلِمَنِ اجْتَمَعْنَا هٰهُنَا بِسَبَبِهِۦ، خُصُوصًا إِلَى حَضْرَةِ الشَّيْخِ كِيَاهِي مُحَمَّد هَاشِم أَشْعَرِي، وَكِيَاهِي عَبْد الْوَهَّاب حَسْبُ اللّٰهِ، وَكِيَاهِي بِشْرِي سَنْسُورِي، وَكِيَاهِي أَحْمَد صِدِّيق، وَكِيَاهِي وَحِيد هَاشِم، وَكِيَاهِي فُؤَاد هَاشِم، وَكِيَاهِي مُحَمَّد إِلْيَاس رُوحِيَات، وَكِيَاهِي مُحَمَّد سَهْل مَحْفُوظ، وَكِيَاهِي إِدَام خَالِد، وَكِيَاهِي عَلِي مَعْصُوم، وَالشَّيْخِ مُحَمَّد فُونْدَوْان فَاكِيس تَابُو فَاتِي، وَالشَّيْخِ أَمِير يَايُو أُورِيف فَكَالَوْنْغَان، وَإِلَى حَضْرَةِ الشَّيْخِ مَحْفُوظ التَّرْمَسِي، وَالشَّيْخِ سَيِّد أَبِي بَكْر بِنْ مُحَمَّد الشَّطَا الْمَكِّي، وَإِلَى حَضْرَةِ الشَّيْخِ أَحْمَد زَيْنِي دَحْلَان، وَالشَّيْخِ عُثْمٰن بِنْ حَسَن الدِّمْيَاطِي، وَإِلَى حَضْرَةِ الشَّيْخِ عَبْدِ اللّٰهِ بِنْ حِجَازِي الشَّرْقَاوِي، وَالشَّيْخِ مُحَمَّد بِنْ سَالِم الْحَقَّانِي (الْحَفْنِي)، وَإِلَى حَضْرَةِ الشَّيْخِ مُحَمَّد بِنْ مُحَمَّد الْبُدَيْرِي، وَالشَّيْخِ ابْنِ سِبْرَا مَالِيسِي، وَالشَّيْخِ حَرَانِي، وَإِلَى حَضْرَةِ الشَّيْخِ نُورِ الدِّينِ الرَّانِيرِي، وَالشَّيْخِ يُوسُفَ تَاجِ الْخَلْوَتِي الْمَكَسَّرِي، وَإِلَى حَضْرَةِ كِيَاهِي مُحَمَّد غُفْرَان عَارِف، وَكِيَاهِي أَبُو حَسَن حَمْزَة، وَإِلَى حَضْرَةِ كِيَاهِي عَبْد الْغَفُور مُسْتَقِيم، وَالشَّيْخِ عَبْد الْجَلِيل مُسْتَقِيم، وَإِلَى حَضْرَةِ كِيَاهِي رَحْمَةُ اللّٰهِ الْخَطَّاط، وَكِيَاهِي عَبْد الرَّحْمٰن وَحِيد، وَإِلَى حَضْرَةِ رَامَا كِيَاهِي نْغَابِيهِي أَغُوس سُونْيُوتُو، وَالشَّيْخِ مُحَمَّد ضِيَاءِ الدِّينِ قُشْوَانْدِي، وَأُصُولِهِمْ وَفُرُوعِهِمْ وَأَعَادَ عَلَيْنَا مِنْ بَرَكَاتِهِمْ وَكَرَامَاتِهِمْ وَقَضَاءِ حَوَائِجِنَا مِنْ حَوَائِجِ الدُّنْيَا وَالْآخِرَةِ بِبَرَكَاتِهِمْ وَكَرَامَاتِهِمْ شَيْءٌ لِلّٰهِ بِكَرَامَةِ... الْفَاتِحَةُ"
+          }
+        ]
+      },
+      {
+        id: 2,
+        shortTitle: "2. Salam & Istighfar",
+        arTitle: "٢. السَّلَامُ وَالِاسْتِغْفَارُ وَسَيِّدُ الِاسْتِغْفَارِ",
+        idTitle: "Salam kepada Nabi, Syahadat & Sayyidul Istighfar",
+        blocks: [
+          {
+            type: "header",
+            lines: ["بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ"]
+          },
+          {
+            type: "doa",
+            label: "Salam kepada Rasulullah SAW",
+            arabic: "السَّلَامُ عَلَيْكَ يَا رَسُولَ اللّٰهِ، السَّلَامُ عَلَيْكَ يَا خَلِيلَ اللّٰهِ، السَّلَامُ عَلَيْكَ يَا نَبِيَّ اللّٰهِ، السَّلَامُ عَلَيْكَ يَا وَلِيَّ اللّٰهِ، السَّلَامُ عَلَيْكَ يَا صَفِيَّ اللّٰهِ، السَّلَامُ عَلَيْكَ يَا حَبِيبَ اللّٰهِ، السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ، السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللّٰهِ الصَّالِحِينَ."
+          },
+          {
+            type: "item",
+            tag: "Kalimat Syahadat",
+            repeat: 3,
+            repeatLabel: "3x",
+            arabic: "أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللّٰهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللّٰهِ"
+          },
+          {
+            type: "item",
+            tag: "Istighfar Kabir",
+            repeat: 3,
+            repeatLabel: "3x",
+            arabic: "أَسْتَغْفِرُ اللّٰهَ الْعَظِيمَ الَّذِي لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ"
+          },
+          {
+            type: "doa",
+            label: "Sayyidul Istighfar",
+            arabic: "اللّٰهُمَّ أَنْتَ رَبِّي لَا إِلٰهَ إِلَّا أَنْتَ خَلَقْتَنِي، وَأَنَا عَبْدُكَ وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ."
+          }
+        ]
+      },
+      {
+        id: 3,
+        shortTitle: "3. Ayat & Shalawat",
+        arTitle: "٣. آيَاتُ الْقُرْآنِ وَالصَّلَوَاتُ",
+        idTitle: "Ayat-Ayat Pilihan & Shalawat Ibrahimiyyah",
+        blocks: [
+          {
+            type: "header",
+            lines: ["أَعُوذُ بِاللّٰهِ مِنَ الشَّيْطَانِ الرَّحِيمِ"]
+          },
+          {
+            type: "doa",
+            label: "QS. At-Taubah: 128-129, Hud: 73, Al-Ahzab: 33 & 56",
+            arabic: "لَقَدْ جَاءَكُمْ رَسُولٌ مِنْ أَنْفُسِكُمْ عَزِيزٌ عَلَيْهِ مَا عَنِتُّمْ حَرِيصٌ عَلَيْكُمْ بِالْمُؤْمِنِينَ رَءُوفٌ رَحِيمٌ ۞ فَإِنْ تَوَلَّوْا فَقُلْ حَسْبِيَ اللّٰهُ لَا إِلٰهَ إِلَّا هُوَ عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ ۞ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ عَلَيْكُمْ أَهْلَ الْبَيْتِ إِنَّهُ حَمِيدٌ مَجِيدٌ ۞ إِنَّمَا يُرِيدُ اللّٰهُ لِيُذْهِبَ عَنْكُمُ الرِّجْسَ أَهْلَ الْبَيْتِ وَيُطَهِّرَكُمْ تَطْهِيرًا ۞ إِنَّ اللّٰهَ وَمَلَائِكَتَهُ يُصَلُّونَ عَلَى النَّبِيِّ يَا أَيُّهَا الَّذِينَ آمَنُوا صَلُّوا عَلَيْهِ وَسَلِّمُوا تَسْلِيمًا ۞"
+          },
+          {
+            type: "doa",
+            label: "Shalawat Ibrahimiyyah",
+            arabic: "اللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ، اللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ، اللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ، وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ، كَمَا صَلَّيْتَ عَلَى سَيِّدِنَا إِبْرٰهِيمَ وَعَلَى آلِ سَيِّدِنَا إِبْرٰهِيمَ، وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ، وَعَلَى آلِ سَيِّدِنَا مُحَمَّدٍ، كَمَا بَارَكْتَ عَلَى سَيِّدِنَا إِبْرٰهِيمَ، وَعَلَى آلِ سَيِّدِنَا إِبْرٰهِيمَ، فِي الْعَالَمِينَ إِنَّكَ حَمِيدٌ مَجِيدٌ."
+          }
+        ]
+      },
+      {
+        id: 4,
+        shortTitle: "4. Al-Kahfi & Sulaiman",
+        arTitle: "٤. قِرَاءَةُ سُورَةِ الْكَهْفِ وَدُعَاءُ سُلَيْمٰنَ",
+        idTitle: "Pembacaan Surat Al-Kahfi & Doa Nabi Sulaiman",
+        blocks: [
+          {
+            type: "alkahfi_header",
+            lines: [
+              "(قِرَاءَةُ سُورَةِ الْكَهْفِ)",
+              "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ"
+            ]
+          },
+          {
+            type: "doa",
+            label: "Ayat Nabi Sulaiman (QS. An-Naml: 30-31)",
+            arabic: "إِنَّهُ مِنْ سُلَيْمٰنَ وَإِنَّهُ بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ ۞ أَلَّا تَعْلُوا عَلَيَّ وَأْتُونِي مُسْلِمِينَ ﴿٣١﴾"
+          },
+          {
+            type: "doa",
+            label: "Doa Penunduk & Keagungan Nabi Sulaiman AS",
+            repeat: 3,
+            repeatLabel: "3x",
+            arabic: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ ۞ اللّٰهُمَّ إِنْ دَخَلَ فِي سَوْرَةِ سُلَيْمٰنَ وَمُلْكِ سُلَيْمٰنَ مِنَ الْمَشْرِقِ إِلَى الْمَغْرِبِ لِذَاتِهِۦ وَصِفَتِهِۦ وَقُوَّتِهِۦ وَسَلَامٌ تَسْلِيمًا كَثِيرًا، جِبْرِيلَ وَمِيكَائِيلَ وَإِسْرَافِيلَ وَعِزْرَائِيلَ وَمُلْكِ سُلَيْمٰنَ مِنَ الْمَشْرِقِ إِلَى الْمَغْرِبِ، جِنًّا وَإِنْسًا وَرِيحًا وَغَمَامًا وَسَلَامًا سُلَيْمٰنَ كَثِيرًا، جَلَّ جَلَالُهُ يَا إِبْلِيسُ وَشَيْطَانُ فِي ظُلُمَاتٍ إِلَى نُورٍ، رَبَّنَا تَقَبَّلْ سُلَيْمٰنَ بْنَ دَاوُدَ عَلَيْهِ السَّلَامُ، بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِينَ"
+          }
+        ]
+      },
+      {
+        id: 5,
+        shortTitle: "5. Shalawat Agung",
+        arTitle: "٥. صَلَوَاتُ التَّفْرِيجِيَّةِ وَالْعَظِيمِيَّةِ",
+        idTitle: "Shalawat Tafrijiyah (Nariyah) & Shalawat Azhimiyyah",
+        blocks: [
+          {
+            type: "doa",
+            label: "Shalawat Tafrijiyah / Nariyah",
+            repeat: 7,
+            repeatLabel: "7x",
+            arabic: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ ۞ اللّٰهُمَّ صَلِّ صَلَاةً كَامِلَةً وَسَلِّمْ سَلَامًا تَامًّا عَلَى سَيِّدِنَا مُحَمَّدٍ الَّذِي تَنْحَلُّ بِهِ الْعُقَدُ وَتَنْفَرِجُ بِهِ الْكُرَبُ وَتُقْضَى بِهِ الْحَوَائِجُ وَتُنَالُ بِهِ الرَّغَائِبُ وَحُسْنُ الْخَوَاتِمِ وَيُسْتَسْقَى الْغَمَامُ بِوَجْهِهِ الْكَرِيمِ وَعَلَى آلِهِۦ وَصَحْبِهِۦ فِي كُلِّ لَمْحَةٍ وَنَفَسٍ بِعَدَدِ كُلِّ مَعْلُومٍ لَكَ"
+          },
+          {
+            type: "doa",
+            label: "Shalawat Azhimiyyah",
+            repeat: 3,
+            repeatLabel: "3x",
+            arabic: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ ۞ اللّٰهُمَّ إِنِّي أَسْأَلُكَ بِنُورِ وَجْهِ اللّٰهِ الْعَظِيمِ، الَّذِي مَلَأَ أَرْكَانَ عَرْشِ اللّٰهِ الْعَظِيمِ، وَقَامَتْ بِهِۦ عَوَالِمُ اللّٰهِ الْعَظِيمِ، أَنْ تُصَلِّيَ عَلَى مَوْلَانَا مُحَمَّدٍ ذِي الْقَدْرِ الْعَظِيمِ، وَعَلَى آلِ نَبِيِّ اللّٰهِ الْعَظِيمِ، بِقَدْرِ عَظَمَةِ ذَاتِ اللّٰهِ الْعَظِيمِ، فِي كُلِّ لَمْحَةٍ وَنَفَسٍ، عَدَدَ مَا فِي عِلْمِ اللّٰهِ الْعَظِيمِ، صَلَاةً دَائِمَةً بِدَوَامِ اللّٰهِ الْعَظِيمِ، تَعْظِيمًا لِحَقِّكَ يَا مَوْلَانَا يَا مُحَمَّدُ يَا ذَا الْخُلُقِ الْعَظِيمِ، وَسَلِّمْ عَلَيْهِ وَعَلَى آلِهِۦ مِثْلَ ذٰلِكَ، وَاجْمَعْ بَيْنِي وَبَيْنَهُ كَمَا جَمَعْتَ بَيْنَ الرُّوحِ وَالنَّفْسِ ظَاهِرًا وَبَاطِنًا، يَقْظَةً وَمَنَامًا، وَاجْعَلْهُ يَا رَبِّي رُوحًا لِذَاتِي مِنْ جَمِيعِ الْوُجُوهِ فِي الدُّنْيَا قَبْلَ الْآخِرَةِ يَا عَظِيمُ"
+          }
+        ]
+      },
+      {
+        id: 6,
+        shortTitle: "6. Benteng Ayat",
+        arTitle: "٦. الْمُعَوِّذَتَانِ وَالْفَاتِحَةُ وَسُورَةُ الْبَقَرَةِ",
+        idTitle: "Al-Muawwidzatain, Al-Fatihah & Ayat Pilihan Al-Baqarah",
+        blocks: [
+          {
+            type: "doa",
+            label: "Surat Al-Falaq",
+            arabic: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ ۞ قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۞ مِنْ شَرِّ مَا خَلَقَ ۞ وَمِنْ شَرِّ غَاسِقٍ إِذَا وَقَبَ ۞ وَمِنْ شَرِّ النَّفّٰثٰتِ فِي الْعُقَدِ ۞ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ ۞ لَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ"
+          },
+          {
+            type: "doa",
+            label: "Surat An-Nas",
+            arabic: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ ۞ قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۞ مَلِكِ النَّاسِ ۞ إِلٰهِ النَّاسِ ۞ مِنْ شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۞ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۞ مِنَ الْجِنَّةِ وَالنَّاسِ ۞ لَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ وَلِلّٰهِ الْحَمْدُ"
+          },
+          {
+            type: "doa",
+            label: "Surat Al-Fatihah",
+            arabic: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ ﴿١﴾ الْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ ﴿٢﴾ الرَّحْمٰنِ الرَّحِيمِ ﴿٣﴾ مٰلِكِ يَوْمِ الدِّينِ ﴿٤﴾ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ﴿٥﴾ اهْدِنَا الصِّرٰطَ الْمُسْتَقِيمَ ﴿٦﴾ صِرٰطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ ﴿٧﴾"
+          },
+          {
+            type: "doa",
+            label: "Awal Al-Baqarah, Ayat Kursi & Akhir Al-Baqarah",
+            arabic: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ ۞ الم ۞ ذٰلِكَ الْكِتٰبُ لَا رَيْبَ فِيهِ هُدًى لِلْمُتَّقِينَ ۞ الَّذِينَ يُؤْمِنُونَ بِالْغَيْبِ وَيُقِيمُونَ الصَّلٰوةَ وَمِمَّا رَزَقْنٰهُمْ يُنْفِقُونَ ۞ وَالَّذِينَ يُؤْمِنُونَ بِمَا أُنْزِلَ إِلَيْكَ وَمَا أُنْزِلَ مِنْ قَبْلِكَ وَبِالْآخِرَةِ هُمْ يُوقِنُونَ ۞ أُولٰئِكَ عَلَى هُدًى مِنْ رَبِّهِمْ وَأُولٰئِكَ هُمُ الْمُفْلِحُونَ ۞ وَإِلٰهُكُمْ إِلٰهٌ وَاحِدٌ لَا إِلٰهَ إِلَّا هُوَ الرَّحْمٰنُ الرَّحِيمُ ۞ اللّٰهُ لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ لَهُ مَا فِي السَّمٰوَاتِ وَمَا فِي الْأَرْضِ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِۦ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِۦ إِلَّا بِمَا شَاءَ وَسِعَ كُرْسِيُّهُ السَّمٰوَاتِ وَالْأَرْضَ وَلَا يَئُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ ۞ لِلّٰهِ مَا فِي السَّمٰوَاتِ وَمَا فِي الْأَرْضِ وَإِنْ تُبْدُوا مَا فِي أَنْفُسِكُمْ أَوْ تُخْفُوهُ يُحَاسِبْكُمْ بِهِ اللّٰهُ فَيَغْفِرُ لِمَنْ يَشَاءُ وَيُعَذِّبُ مَنْ يَشَاءُ وَاللّٰهُ عَلَى كُلِّ شَيْءٍ قَدِيرٌ ۞ آمَنَ الرَّسُولُ بِمَا أُنْزِلَ إِلَيْهِ مِنْ رَبِّهِۦ وَالْمُؤْمِنُونَ كُلٌّ آمَنَ بِاللّٰهِ وَمَلَائِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِنْ رُسُلِهِۦ وَقَالُوا سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ ۞ لَا يُكَلِّفُ اللّٰهُ نَفْسًا إِلَّا وُسْعَهَا لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ رَبَّنَا لَا تُؤَاخِذْنَا إِنْ نَسِينَا أَوْ أَخْطَأْنَا رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِنْ قَبْلِنَا رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِۦ ۞"
+          },
+          {
+            type: "item",
+            tag: "Permohonan Ampunan",
+            repeat: 7,
+            repeatLabel: "7x",
+            arabic: "وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا"
+          },
+          {
+            type: "item",
+            tag: "Doa Pertolongan & Rahmat",
+            repeat: 3,
+            repeatLabel: "3x",
+            arabic: "أَنْتَ مَوْلَانَا فَانْصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ. ارْحَمْنَا يَا أَرْحَمَ الرَّاحِمِينَ"
+          },
+          {
+            type: "item",
+            tag: "Doa Tolak Bala",
+            repeat: 3,
+            repeatLabel: "3x",
+            arabic: "اللّٰهُمَّ اصْرِفْ عَنَّا السُّوءَ بِمَا شِئْتَ وَكَيْفَ شِئْتَ إِنَّكَ عَلَى مَا تَشَاءُ قَدِيرٌ"
+          },
+          {
+            type: "item",
+            tag: "Dzikir Perlindungan Langit & Bumi",
+            repeat: 3,
+            repeatLabel: "3x",
+            arabic: "بِسْمِ اللّٰهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِۦ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ"
+          },
+          {
+            type: "item",
+            tag: "Dzikir Masya Allah La Quwwata Illa Billah",
+            repeat: 3,
+            repeatLabel: "3x",
+            arabic: "بِسْمِ اللّٰهِ مَا شَاءَ اللّٰهُ، لَا يَسُوقُ الْخَيْرَ إِلَّا اللّٰهُ. بِسْمِ اللّٰهِ مَا شَاءَ اللّٰهُ، لَا يَصْرِفُ السُّوءَ إِلَّا اللّٰهُ. بِسْمِ اللّٰهِ مَا شَاءَ اللّٰهُ، مَا كَانَ مِنْ نِعْمَةٍ فَمِنَ اللّٰهِ. بِسْمِ اللّٰهِ مَا شَاءَ اللّٰهُ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ"
+          }
+        ]
+      },
+      {
+        id: 7,
+        shortTitle: "7. Tauhid & Awwal",
+        arTitle: "٧. الرَّضِيتُ وَكَلِمَةُ التَّوْحِيدِ وَصَلَاةُ الْأَوَّلِ",
+        idTitle: "Ikrar Keridhaan, Kalimat Tauhid & Shalawat Al-Awwal",
+        blocks: [
+          {
+            type: "doa",
+            label: "Ikrar Radhitu Billahi Rabba",
+            arabic: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ ۞ رَضِيتُ بِاللّٰهِ رَبًّا وَبِالْإِسْلَامِ دِينًا وَبِمُحَمَّدٍ نَبِيًّا وَرَسُولًا وَبِالْقُرْآنِ إِمَامًا وَبِالْكَعْبَةِ قِبْلَةً وَبِسَيِّدِي الشَّيْخِ (................) شَيْخًا وَمُرَبِّيًا وَدَلِيلًا وَبِالْفُقَرَاءِ التَّابِعِينَ إِخْوَانًا لِي مَا لَهُمْ وَعَلَيَّ مَا عَلَيْهِمُ الطَّاعَةُ تَجْمَعُنَا وَالْمَعْصِيَةُ تُفَرِّقُنَا. أَسْتَغْفِرُ اللّٰهَ الْعَظِيمَ الَّذِي لَا إِلٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَأَتُوبُ إِلَيْهِ. اللّٰهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ وَعَلَى آلِهِۦ وَصَحْبِهِۦ وَسَلِّمْ."
+          },
+          {
+            type: "item",
+            tag: "Dzikir Kalimat Tauhid (Tahlil)",
+            repeat: 165,
+            repeatLabel: "165x",
+            arabic: "يَا وَاحِدُ يَا أَحَدُ أَلْزِمْنِي كَلِمَةَ التَّوْحِيدِ كَمَا أَلْزَمْتَ حَبِيبَكَ مُحَمَّدًا صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ حَيْثُ قُلْتَ: «فَاعْلَمْ أَنَّهُ لَا إِلٰهَ إِلَّا اللّٰهُ» (١٦٥×) لَا إِلٰهَ إِلَّا اللّٰهُ مُحَمَّدٌ رَسُولُ اللّٰهِ صَلَّى اللّٰهُ عَلَيْهِ وَسَلَّمَ، كَلِمَةُ حَقٍّ عَلَيْهَا نَحْيَا وَعَلَيْهَا نَمُوتُ وَعَلَيْهَا نُبْعَثُ إِنْ شَاءَ اللّٰهُ تَعَالَى مِنَ الْآمِنِينَ بِرَحْمَةِ اللّٰهِ وَكَرَمِهِۦ."
+          },
+          {
+            type: "item",
+            tag: "Doa Pertolongan Dzikir & Syukur",
+            repeat: 3,
+            repeatLabel: "3x",
+            arabic: "اللّٰهُمَّ أَعِنَّا عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ"
+          },
+          {
+            type: "item",
+            tag: "Doa Pembuka Pintu Kebaikan",
+            repeat: 3,
+            repeatLabel: "3x",
+            arabic: "اللّٰهُمَّ خُذْ مِنَّا وَتَقَبَّلْ مِنَّا وَافْتَحْ عَلَيْنَا بَابَ كُلِّ خَيْرٍ كَمَا فَتَحْتَهُ عَلَى أَنْبِيَائِكَ وَأَوْلِيَائِكَ وَعِبَادِكَ الصَّالِحِينَ"
+          },
+          {
+            type: "doa",
+            label: "Shalawat Al-Awwal fil Ijad",
+            arabic: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ ۞ صَلَّى اللّٰهُ عَلَى الْأَوَّلِ فِي الْإِيجَادِ وَالْجُودِ وَالْوُجُودِ، الْفَاتِحِ لِكُلِّ شَاهِدٍ وَمَشْهُودٍ، حَضْرَةِ الْمُشَاهَدَةِ وَالشُّهُودِ، السِّرِّ الْبَاطِنِ وَالنُّورِ الظَّاهِرِ الَّذِي هُوَ عَيْنُ الْمَقْصُودِ، مُحْرِزِ قَصَبِ السَّبْقِ فِي عَالَمِ الْخَلْقِ الْمَخْصُوصِ بِالْعُبُودِيَّةِ، الرُّوحِ الْأَقْدَسِ الْعَلِيِّ وَالنُّورِ الْأَكْمَلِ الْبَهِيِّ، الْقَائِمِ بِكَمَالِ الْعُبُودِيَّةِ فِي حَضْرَةِ الْمَعْبُودِ، الَّذِي أُفِيضَ عَلَى رُوحِي مِنْ حَضْرَةِ رُوحَانِيَّتِهِۦ، وَاتَّصَلَتْ بِمِشْكَاةِ قَلْبِي أَشِعَّةُ نُورَانِيَّتِهِۦ، فَهُوَ الرَّسُولُ الْأَعْظَمُ وَالنَّبِيُّ الْأَكْرَمُ وَالْوَلِيُّ الْمُقَرَّبُ الْمَسْعُودُ، وَعَلَى آلِهِۦ وَأَصْحَابِهِۦ خَزَائِنِ أَسْرَارِهِۦ، وَمَعَارِفِ أَنْوَارِهِۦ، وَمَطَالِعِ أَقْمَارِهِۦ، كُنُوزِ الْحَقَائِقِ وَهُدَاةِ الْخَلَائِقِ، نُجُومِ الْهُدَى لِمَنِ اقْتَدَى، وَسَلَّمَ تَسْلِيمًا كَثِيرًا كَثِيرًا. وَسُبْحٰنَ اللّٰهِ وَمَا أَنَا مِنَ الْمُشْرِكِينَ، وَحَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيلُ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ الْعَلِيِّ الْعَظِيمِ."
+          }
+        ]
+      },
+      {
+        id: 8,
+        shortTitle: "8. Doa Khitam",
+        arTitle: "٨. الدُّعَاءُ وَالْخِتَامُ",
+        idTitle: "Doa Penutup & Khitam Wirid",
+        blocks: [
+          {
+            type: "doa",
+            label: "Doa Utama Serat Saptawikrama",
+            arabic: "بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيمِ ۞ ارْفَعْ قَدْرِي وَاشْرَحْ صَدْرِي وَيَسِّرْ أَمْرِي وَارْزُقْنِي مِنْ حَيْثُ لَا أَحْتَسِبُ بِفَضْلِكَ وَإِحْسَانِكَ يَا هُوَ يَا هُوَ يَا هُوَ، كٓهٰيٰعٓصٓ حٓمٓ عٓسٓقٓ، وَأَسْأَلُكَ بِجَمَالِ الْعِزَّةِ وَجَلَالِ الْهَيْبَةِ وَعِزَّةِ الْقُدْرَةِ وَجَبَرُوتِ الْعَظَمَةِ أَنْ تَجْعَلَنِي مِنْ عِبَادِكَ الصَّالِحِينَ الَّذِينَ لَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ. وَأَسْأَلُكَ اللّٰهُمَّ بِحُرْمَةِ هٰذِهِ الْأَسْمَاءِ وَالْآيَاتِ وَالْكَلِمَاتِ أَنْ تَجْعَلَ لِي مِنْ لَدُنْكَ سُلْطَانًا نَصِيرًا، وَرِزْقًا كَثِيرًا، وَقَلْبًا قَرِيرًا، وَعِلْمًا غَزِيرًا، وَعَمَلًا بَرِيرًا، وَقَبْرًا مُنِيرًا، وَحِسَابًا يَسِيرًا، وَمُلْكًا فِي جَنَّةِ الْفِرْدَوْسِ كَبِيرًا. وَصَلَّى اللّٰهُ عَلَى سَيِّدِنَا وَمَوْلَانَا مُحَمَّدٍ الَّذِي أَرْسَلْتَهُ بِالْحَقِّ بَشِيرًا وَنَذِيرًا، وَعَلَى آلِهِۦ وَأَصْحَابِهِ الَّذِينَ طَهَّرْتَهُمْ مِنَ الدَّنَسِ تَطْهِيرًا، وَسَلَّمَ تَسْلِيمًا كَثِيرًا طَيِّبًا مُبَارَكًا كَافِيًا جَزِيلًا جَمِيلًا دَائِمًا بِدَوَامِ مُلْكِ اللّٰهِ وَبِقَدْرِ عَظَمَةِ ذَاتِكَ يَا أَرْحَمَ الرَّاحِمِينَ. سُبْحٰنَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ ۞ وَسَلَامٌ عَلَى الْمُرْسَلِينَ ۞ وَالْحَمْدُ لِلّٰهِ رَبِّ الْعَالَمِينَ ۞"
+          },
+          {
+            type: "doa",
+            label: "Ayat-Ayat Salam & Doa Penutup",
+            arabic: "سَلَامٌ قَوْلًا مِنْ رَبٍّ رَحِيمٍ ۞ سَلَامٌ عَلَى نُوحٍ فِي الْعَالَمِينَ ۞ سَلَامٌ عَلَى إِبْرٰهِيمَ ۞ سَلَامٌ عَلَى مُوسَى وَهٰرُونَ ۞ سَلَامٌ عَلَى إِلْيَاسِينَ ۞ سَلَامٌ عَلَى الْمُرْسَلِينَ ۞ سَلَامٌ عَلَيْكُمْ طِبْتُمْ فَادْخُلُوهَا خَالِدِينَ ۞ سَلَامٌ عَلَيْكُمْ بِمَا صَبَرْتُمْ فَنِعْمَ عُقْبَى الدَّارِ ۞ سَلَامٌ هِيَ حَتَّى مَطْلَعِ الْفَجْرِ ۞ اللّٰهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ وَإِلَيْكَ يَعُودُ السَّلَامُ، فَحَيِّنَا رَبَّنَا بِالسَّلَامِ، وَأَدْخِلْنَا الْجَنَّةَ دَارَ السَّلَامِ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ. اللّٰهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى سَيِّدِنَا مُحَمَّدٍ وَآدَمَ وَنُوحٍ وَإِبْرٰهِيمَ وَمُوسَى وَعِيسَى وَمَا بَيْنَهُمْ مِنَ النَّبِيِّينَ وَالْمُرْسَلِينَ، صَلَوَاتُ اللّٰهِ وَسَلَامُهُ عَلَيْهِمْ أَجْمَعِينَ... الْفَاتِحَةُ"
+          }
+        ]
+      }
+    ];
+
+    // State Aplikasi
+    let currentChapterIndex = 0;
+    let arabicFontSize = 26;
+    let tasbihCount = 0;
+    let tasbihTarget = null;
+    let isDarkMode = false;
+
+    // Fallback Gambar Sampul Google Drive
+    function setupImageFallbacks() {
+      const coverImg = document.getElementById('cover-bg-img');
+      if (coverImg) {
+        const fallbacks = [
+          'https://drive.google.com/uc?export=view&id=1LH-smH2Jk6dD3_uR0-PsugBX8OKLCQYp',
+          'https://lh3.googleusercontent.com/d/1LH-smH2Jk6dD3_uR0-PsugBX8OKLCQYp=w1000'
+        ];
+        let idx = 0;
+        coverImg.addEventListener('error', function () {
+          if (idx < fallbacks.length) {
+            coverImg.src = fallbacks[idx++];
+          } else {
+            coverImg.style.display = 'none';
+          }
+        });
+      }
+
+      const romoImg = document.getElementById('romo-agus-img');
+      if (romoImg) {
+        const fallbacks = [
+          'https://drive.google.com/uc?export=view&id=1w6f6GhwD4cNA3Mnr6T6mt6DWt9oOVEMs',
+          'https://lh3.googleusercontent.com/d/1w6f6GhwD4cNA3Mnr6T6mt6DWt9oOVEMs=w600'
+        ];
+        let idx = 0;
+        romoImg.addEventListener('error', function () {
+          if (idx < fallbacks.length) {
+            romoImg.src = fallbacks[idx++];
+          } else {
+            romoImg.style.display = 'none';
+          }
+        });
+      }
+    }
+
+    // Inisialisasi Aplikasi
+    function initApp() {
+      try {
+        setupImageFallbacks();
+        renderNavigation();
+        renderChapter(0);
+      } catch (err) {
+        console.error('Init error:', err);
+      }
+    }
+
+    // Kontrol Sampul
+    function openKitab() {
+      const cover = document.getElementById('cover-screen');
+      if (!cover) return;
+      cover.style.opacity = '0';
+      cover.style.transform = 'translateY(-20px)';
+      setTimeout(() => {
+        cover.classList.add('hidden');
+      }, 400);
+    }
+
+    function showCover(fromDrawer) {
+      if (fromDrawer) {
+        toggleDrawer();
+      }
+      const cover = document.getElementById('cover-screen');
+      if (!cover) return;
+      cover.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        cover.style.opacity = '1';
+        cover.style.transform = 'translateY(0)';
+      });
+    }
+
+    // Kontrol Navigation Drawer
+    function toggleDrawer() {
+      const drawer = document.getElementById('nav-drawer');
+      const backdrop = document.getElementById('drawer-backdrop');
+      if (!drawer || !backdrop) return;
+      const isClosed = drawer.classList.contains('-translate-x-full');
+      if (isClosed) {
+        drawer.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    // Render Chips Atas & Daftar Isi Drawer
+    function renderNavigation() {
+      const chipsContainer = document.getElementById('chapter-chips');
+      const drawerList = document.getElementById('drawer-chapter-list');
+      if (!chipsContainer || !drawerList) return;
+
+      chipsContainer.innerHTML = wiridChapters.map((ch, idx) => `
+        <button
+          onclick="selectChapter(${idx})"
+          id="chip-${idx}"
+          class="whitespace-nowrap px-3 py-1 rounded-full text-xs font-semibold transition border ${
+            idx === currentChapterIndex
+              ? 'bg-nu-gold text-nu-dark border-yellow-200 shadow-sm font-bold'
+              : 'bg-nu-dark/60 text-emerald-100 border-nu-goldlight/25 hover:bg-nu-dark'
+          }"
+        >
+          ${ch.shortTitle}
+        </button>
+      `).join('');
+
+      drawerList.innerHTML = wiridChapters.map((ch, idx) => `
+        <button
+          onclick="selectChapter(${idx}, true)"
+          class="w-full text-left p-3 rounded-xl transition flex items-center justify-between gap-3 border ${
+            idx === currentChapterIndex
+              ? 'bg-nu-green text-white border-nu-gold shadow-sm'
+              : 'bg-white/70 dark:bg-nu-night/60 text-stone-800 dark:text-stone-200 border-nu-gold/20 hover:border-nu-gold'
+          }"
+        >
+          <div class="min-w-0 flex-1">
+            <div class="text-xs font-bold truncate">${ch.shortTitle}</div>
+            <div class="text-[11px] opacity-80 truncate mt-0.5">${ch.idTitle}</div>
+          </div>
+          <span class="font-arabic text-base font-bold shrink-0 ${idx === currentChapterIndex ? 'text-nu-goldlight' : 'text-nu-green dark:text-nu-goldlight'}">${ch.id}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectChapter(index, closeDrawerAfter = false) {
+      currentChapterIndex = index;
+      renderNavigation();
+      renderChapter(index);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      const activeChip = document.getElementById(`chip-${index}`);
+      if (activeChip) {
+        activeChip.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+
+      if (closeDrawerAfter) {
+        toggleDrawer();
+      }
+    }
+
+    function prevChapter() {
+      if (currentChapterIndex > 0) {
+        selectChapter(currentChapterIndex - 1);
+      }
+    }
+
+    function nextChapter() {
+      if (currentChapterIndex < wiridChapters.length - 1) {
+        selectChapter(currentChapterIndex + 1);
+      }
+    }
+
+    // Render Konten Bab Utama
+    function renderChapter(index) {
+      const chapter = wiridChapters[index];
+      const container = document.getElementById('wirid-content');
+      if (!chapter || !container) return;
+
+      const btnPrev = document.getElementById('btn-prev');
+      const btnNext = document.getElementById('btn-next');
+      if (btnPrev) btnPrev.disabled = index === 0;
+      if (btnNext) btnNext.disabled = index === wiridChapters.length - 1;
+
+      let html = `
+        <div class="rounded-2xl bg-gradient-to-r from-nu-dark via-nu-green to-nu-dark p-4 text-center text-white border-2 border-nu-gold shadow-md relative overflow-hidden">
+          <div class="text-[10px] uppercase tracking-[0.2em] text-nu-goldlight font-bold mb-1">Bagian ${chapter.id} dari ${wiridChapters.length}</div>
+          <h2 class="font-arabic text-2xl sm:text-3xl font-bold text-white leading-snug">${chapter.arTitle}</h2>
+          <p class="text-xs text-emerald-100 mt-1 font-medium">${chapter.idTitle}</p>
+        </div>
+      `;
+
+      chapter.blocks.forEach((block) => {
+        if (block.type === 'header') {
+          html += `
+            <div class="kitab-card p-4 text-center space-y-1.5">
+              ${block.lines.map(line => `
+                <p class="dynamic-arabic arabic-center font-bold text-nu-green dark:text-nu-goldlight" style="font-size: ${arabicFontSize}px">
+                  ${line}
+                </p>
+              `).join('')}
+            </div>
+          `;
+        } else if (block.type === 'alkahfi_header') {
+          html += `
+            <div class="kitab-card p-4 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 border-b border-nu-gold/25 pb-2.5">
+                <span class="text-[11px] font-bold text-nu-green dark:text-nu-goldlight flex items-center gap-1.5">
+                  <span class="w-2 h-2 rotate-45 bg-nu-gold inline-block"></span>
+                  Bacaan Surat Al-Kahfi
+                </span>
+                <button
+                  type="button"
+                  onclick="openAlKahfiModal()"
+                  class="px-3 py-1.5 rounded-full bg-gradient-to-r from-nu-green to-nu-dark hover:brightness-110 text-white text-[11px] font-bold flex items-center gap-1.5 shadow-sm active:scale-95 transition border border-nu-goldlight/60 shrink-0"
+                >
+                  <span>Baca Al-Kahfi (1–110)</span>
+                  <svg class="w-3.5 h-3.5 text-nu-goldlight" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="text-center space-y-1.5 pt-1">
+                ${block.lines.map(line => `
+                  <p class="dynamic-arabic arabic-center font-bold text-nu-green dark:text-nu-goldlight" style="font-size: ${arabicFontSize}px">
+                    ${line}
+                  </p>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else if (block.type === 'item') {
+          const arabicRepeatBadge = block.repeat && block.repeat > 1
+            ? ` <span class="text-nu-gold dark:text-nu-goldlight font-bold whitespace-nowrap">﴿${toArabicDigits(block.repeat)}×﴾</span>`
+            : '';
+          html += `
+            <article class="kitab-card p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between gap-2 border-b border-nu-gold/25 pb-2">
+                <span class="text-[11px] font-bold text-nu-green dark:text-nu-goldlight flex items-center gap-1.5">
+                  <span class="w-2 h-2 rotate-45 bg-nu-gold inline-block"></span>
+                  ${block.tag}
+                </span>
+                ${block.repeat ? `
+                  <button
+                    type="button"
+                    data-count="${block.repeat}"
+                    data-label="${block.tag.replace(/"/g, '&quot;')}"
+                    onclick="launchTasbihFromButton(this)"
+                    class="px-2.5 py-1 rounded-full bg-nu-green text-white text-[11px] font-bold flex items-center gap-1 shadow-xs active:scale-95 transition border border-nu-goldlight/40 shrink-0"
+                  >
+                    <span>Hitung ${block.repeatLabel}</span>
+                  </button>
+                ` : ''}
+              </div>
+              <p class="dynamic-arabic arabic-text text-stone-900 dark:text-stone-100" style="font-size: ${arabicFontSize}px">
+                ${block.arabic}${arabicRepeatBadge}
+              </p>
+            </article>
+          `;
+        } else if (block.type === 'doa') {
+          const arabicRepeatBadge = block.repeat && block.repeat > 1
+            ? ` <span class="text-nu-gold dark:text-nu-goldlight font-bold whitespace-nowrap">﴿${toArabicDigits(block.repeat)}×﴾</span>`
+            : '';
+          html += `
+            <article class="kitab-card p-4 sm:p-5 space-y-3 bg-gradient-to-b from-amber-50/90 to-nu-parchment/90 dark:from-nu-nightcard dark:to-nu-dark/80">
+              <div class="flex items-center justify-between gap-2 border-b border-nu-gold/30 pb-2">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-nu-gold dark:text-nu-goldlight">
+                  ${block.label}
+                </span>
+                ${block.repeat ? `
+                  <button
+                    type="button"
+                    data-count="${block.repeat}"
+                    data-label="${block.label.replace(/"/g, '&quot;')}"
+                    onclick="launchTasbihFromButton(this)"
+                    class="px-2.5 py-1 rounded-full bg-nu-gold text-nu-dark text-[11px] font-extrabold flex items-center gap-1 shadow-xs active:scale-95 transition shrink-0"
+                  >
+                    <span>Hitung ${block.repeatLabel}</span>
+                  </button>
+                ` : ''}
+              </div>
+              <p class="dynamic-arabic arabic-text text-stone-900 dark:text-stone-100" style="font-size: ${arabicFontSize}px">
+                ${block.arabic}${arabicRepeatBadge}
+              </p>
+            </article>
+          `;
+        }
+      });
+
+      html += `
+        <div class="py-3 flex items-center justify-center gap-3 opacity-80">
+          <span class="h-px flex-1 bg-gradient-to-r from-transparent to-nu-gold"></span>
+          <span class="w-2.5 h-2.5 rotate-45 border border-nu-gold bg-nu-green"></span>
+          <span class="text-[10px] font-bold tracking-widest text-nu-gold uppercase">LESBUMI PBNU</span>
+          <span class="w-2.5 h-2.5 rotate-45 border border-nu-gold bg-nu-green"></span>
+          <span class="h-px flex-1 bg-gradient-to-l from-transparent to-nu-gold"></span>
+        </div>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    // Pengaturan Ukuran Font Arab
+    function changeFontSize(delta) {
+      arabicFontSize = Math.min(40, Math.max(20, arabicFontSize + delta));
+      document.querySelectorAll('.dynamic-arabic').forEach(el => {
+        el.style.fontSize = arabicFontSize + 'px';
+      });
+    }
+
+    // Mode Gelap / Malam
+    function toggleDarkMode() {
+      isDarkMode = !isDarkMode;
+      document.documentElement.classList.toggle('dark', isDarkMode);
+      const moon = document.getElementById('icon-moon');
+      const sun = document.getElementById('icon-sun');
+      if (moon) moon.classList.toggle('hidden', isDarkMode);
+      if (sun) sun.classList.toggle('hidden', !isDarkMode);
+    }
+
+    // ===================================================================
+    // LOGIKA TASBIH DIGITAL INTERAKTIF
+    // ===================================================================
+    function launchTasbihFromButton(btn) {
+      const targetCount = parseInt(btn.getAttribute('data-count'), 10) || null;
+      const labelText = btn.getAttribute('data-label') || 'Ketuk lingkaran untuk menghitung';
+      launchTasbihWithTarget(targetCount, labelText);
+    }
+
+    function openTasbihModal() {
+      const modal = document.getElementById('tasbih-modal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      updateTasbihUI();
+    }
+
+    function closeTasbihModal() {
+      const modal = document.getElementById('tasbih-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function launchTasbihWithTarget(target, label) {
+      tasbihCount = 0;
+      tasbihTarget = target;
+      const labelEl = document.getElementById('tasbih-label');
+      if (labelEl) labelEl.textContent = label;
+      openTasbihModal();
+    }
+
+    function setTasbihTarget(target) {
+      tasbihTarget = target;
+      tasbihCount = 0;
+      updateTasbihUI();
+    }
+
+    function incrementTasbih() {
+      tasbihCount++;
+      if (navigator.vibrate) {
+        const isSpecialMilestone =
+          tasbihCount === 33 ||
+          tasbihCount === 66 ||
+          tasbihCount === 99 ||
+          (tasbihCount >= 100 && tasbihCount % 100 === 0);
+
+        if (isSpecialMilestone || (tasbihTarget && tasbihCount === tasbihTarget)) {
+          // Pola getaran panjang ganda untuk penanda angka 33, 66, 99, 100, kelipatan 100, atau target tercapai
+          navigator.vibrate([120, 60, 180]);
+        } else {
+          // Getaran lembut untuk ketukan biasa
+          navigator.vibrate(25);
+        }
+      }
+
+      const ripple = document.getElementById('tasbih-ripple');
+      if (ripple) {
+        ripple.classList.remove('tap-ripple');
+        void ripple.offsetWidth;
+        ripple.classList.add('tap-ripple');
+      }
+
+      updateTasbihUI();
+    }
+
+    function resetTasbih() {
+      tasbihCount = 0;
+      updateTasbihUI();
+    }
+
+    function updateTasbihUI() {
+      const displayEl = document.getElementById('tasbih-counter-display');
+      const miniCountEl = document.getElementById('mini-tasbih-count');
+      const targetDisplayEl = document.getElementById('tasbih-target-display');
+      const miniTargetEl = document.getElementById('mini-tasbih-target');
+
+      if (displayEl) displayEl.textContent = tasbihCount;
+      if (miniCountEl) miniCountEl.textContent = tasbihCount;
+
+      if (targetDisplayEl) {
+        if (tasbihTarget) {
+          const isDone = tasbihCount >= tasbihTarget;
+          targetDisplayEl.textContent = isDone
+            ? `Selesai (${tasbihTarget}/${tasbihTarget})`
+            : `Target: ${tasbihCount} / ${tasbihTarget}`;
+        } else {
+          targetDisplayEl.textContent = 'Target: Bebas';
+        }
+      }
+
+      if (miniTargetEl) {
+        miniTargetEl.textContent = tasbihTarget ? `Target ${tasbihTarget}x` : 'Ketuk Hitung';
+      }
+    }
+
+    // ===================================================================
+    // LOGIKA SUB-MENU SURAT AL-KAHFI LENGKAP (AYAT 1 - 110)
+    // ===================================================================
+    let alKahfiLoaded = false;
+
+    function toArabicDigits(num) {
+      const arabicNums = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+      return String(num).replace(/\d/g, d => arabicNums[d]);
+    }
+
+    function openAlKahfiModal() {
+      const modal = document.getElementById('alkahfi-modal');
+      const versesEl = document.getElementById('alkahfi-verses-container');
+      if (!modal) return;
+
+      if (versesEl) {
+        versesEl.style.fontSize = arabicFontSize + 'px';
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      if (!alKahfiLoaded) {
+        loadFullAlKahfi();
+      }
+    }
+
+    function closeAlKahfiModal() {
+      const modal = document.getElementById('alkahfi-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function loadFullAlKahfi() {
+      const container = document.getElementById('alkahfi-verses-container');
+      if (!container) return;
+
+      try {
+        const res = await fetch('https://api.alquran.cloud/v1/surah/18/quran-uthmani');
+        const json = await res.json();
+
+        if (json && json.status === 'OK' && json.data && Array.isArray(json.data.ayahs)) {
+          const formatted = json.data.ayahs.map((ayah, idx) => {
+            let text = ayah.text;
+            if (idx === 0) {
+              text = text.replace(/^بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ\s*/, '');
+            }
+            return `${text} <span class="text-nu-gold dark:text-nu-goldlight font-bold mx-0.5">﴿${toArabicDigits(ayah.numberInSurah)}﴾</span>`;
+          }).join(' ');
+
+          container.innerHTML = formatted;
+          alKahfiLoaded = true;
+        } else {
+          throw new Error('Format data tidak valid');
+        }
+      } catch (err) {
+        container.innerHTML = `
+          <div class="text-center py-6 space-y-3 font-sans" dir="ltr">
+            <p class="text-xs text-red-700 dark:text-red-300">Gagal memuat teks lengkap Surat Al-Kahfi. Periksa koneksi internet Anda.</p>
+            <button onclick="loadFullAlKahfi()" class="px-4 py-2 rounded-xl bg-nu-green text-white text-xs font-bold">Coba Muat Ulang</button>
+          </div>
+        `;
+      }
+    }
+
+    // Jalankan saat halaman selesai dimuat
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  </script>
+
+  <!-- =================================================================== -->
+  <!-- MODAL PANDUAN INSTAL PWA (disuntik otomatis)                        -->
+  <!-- =================================================================== -->
+  <div id="pwa-help-modal" class="fixed inset-0 z-[60] hidden items-end sm:items-center justify-center bg-black/70 backdrop-blur-xs p-0 sm:p-4">
+    <div class="w-full max-w-[460px] bg-nu-cream dark:bg-nu-nightcard rounded-t-3xl sm:rounded-3xl border-2 border-nu-gold p-5 shadow-2xl text-center relative max-h-[85vh] overflow-y-auto">
+      <div class="w-16 h-16 mx-auto mb-3 rounded-2xl overflow-hidden border-2 border-nu-goldlight shadow-lg">
+        <img src="icons/icon-192.png" alt="Ikon aplikasi" class="w-full h-full object-cover" />
+      </div>
+      <h3 class="text-lg font-extrabold text-nu-green dark:text-nu-goldlight">Instal Aplikasi di HP Anda</h3>
+      <p class="text-xs text-nu-green/80 dark:text-emerald-100/80 mt-1 mb-4 leading-relaxed">
+        Pasang <b>Kitab Wirid Serat Saptawikrama</b> sebagai aplikasi di layar utama HP Anda.
+        Setelah terinstal, aplikasi berjalan layar penuh seperti aplikasi native dan
+        tetap dapat dibaca <b>tanpa internet (offline)</b>.
+      </p>
+      <ol id="pwa-help-steps" class="text-left text-xs text-nu-dark dark:text-emerald-50 space-y-2 bg-nu-parchment/70 dark:bg-nu-dark/40 border border-nu-gold/40 rounded-xl p-4 list-decimal list-inside"></ol>
+      <button onclick="pwaCloseHelp()" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-nu-green text-white text-sm font-bold hover:bg-nu-dark transition">
+        Tutup
+      </button>
+    </div>
+  </div>
+
+  <!-- Registrasi Service Worker & logika instal PWA -->
+  <script src="pwa.js"></script>
+</body>
+</html>
